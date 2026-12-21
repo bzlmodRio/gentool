@@ -203,3 +203,18 @@ def generate_group(base_output_directory, group, force_tests):
         template_file = os.path.join(template_base, "tests", "BUILD.bazel.jinja2")
         output_file = os.path.join(lib_dir, "BUILD.bazel")
         render_template(template_file, output_file, group=group)
+
+
+    # TODO temp
+    import shutil
+
+    old_workspace = os.path.join(base_output_directory, "..", "generate", "WORKSPACE")
+    if os.path.exists(old_workspace):
+        os.unlink(old_workspace)
+    old_workspace = os.path.join(base_output_directory, "..", "generate", "WORKSPACE.bzlmod")
+    if os.path.exists(old_workspace):
+        os.unlink(old_workspace)
+
+    bazelversion = os.path.join(base_output_directory, "..", "generate", ".bazelversion")
+    bazelversion_tmpl = os.path.join(TEMPLATE_BASE_DIR, "shared", ".bazelversion.jinja2")
+    shutil.copy(bazelversion_tmpl, bazelversion)
