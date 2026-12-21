@@ -1,4 +1,5 @@
 import os
+import sys
 import json
 import subprocess
 from bazelrio_gentool.utils import (
@@ -112,14 +113,20 @@ def update_cached_versions(group, json_file, commitish):
 
 
 def create_module(central_registery_location, json_file):
-    os.chdir(central_registery_location)
+    os.chdir(central_registery_location + "/tools")
     print("Changed to ", central_registery_location)
     if not os.path.exists(json_file):
         raise
 
+    # The registry tools need their own deps (pyyaml, zstandard, ...), which
+    # the hermetic Bazel interpreter doesn't have. Prefer the registry's venv.
+    python = os.path.join(central_registery_location, ".venv", "bin", "python")
+    if not os.path.exists(python):
+        python = sys.executable
+
     args = [
-        "python3",
-        "./tools/add_module.py",
+        python,
+        "./add_module.py",
         "--input",
         json_file,
         "--registry",
@@ -127,5 +134,10 @@ def create_module(central_registery_location, json_file):
     ]
     # args = ["python", './tools/add_module.py']
     print("  ".join(args))
-    subprocess.check_call(args)
+    # rules_python's bootstrap sets PYTHONSAFEPATH=1, which stops the child
+    # interpreter from putting the script's directory on sys.path, so
+    # add_module.py can't import its sibling `registry` module.
+    env = dict(os.environ)
+    env.pop("PYTHONSAFEPATH", None)
+    subprocess.check_call(args, env=env)
     print("_--------------------------------")

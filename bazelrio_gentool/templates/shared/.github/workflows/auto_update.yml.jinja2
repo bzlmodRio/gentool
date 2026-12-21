@@ -95,7 +95,7 @@ jobs:
           cd ..
           bazel mod deps --lockfile_mode=update || true
           cd tests
-          bazel mod deps --lockfile_mode=update -k || true
+          bazel mod deps --lockfile_mode=update || true
 
           # Pull requests won't be created if the github actions change. Since for this
           # We mostly care about the actual code changes, we will just revert those files

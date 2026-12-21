@@ -34,21 +34,23 @@ bazel_dep(name = "{{name}}", version = "{{module_dep.container.version}}")
 {{mandatory_dependencies.rules_wpi_styleguide.module_dep()}}
 {{mandatory_dependencies.rules_spotless.module_dep()}}
 {%- endif %}
+{#- TODO(2027) rules_bzlmodrio_jdk disabled during the wpilib_toolchains migration
 {% if group.java_deps %}
 {{mandatory_dependencies.rules_bzlmodrio_jdk.module_dep(include_override=True)}}
 {% endif %}
+#}
 
 maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
 maven.install(
     artifacts = [
-        "org.junit.jupiter:junit-jupiter-api:5.10.1",
-        "org.junit.jupiter:junit-jupiter-params:5.10.1",
-        "org.junit.jupiter:junit-jupiter-engine:5.10.1",
-        "org.junit.platform:junit-platform-commons:1.6.1",
-        "org.junit.platform:junit-platform-console:1.6.1",
-        "org.junit.platform:junit-platform-engine:1.6.1",
-        "org.junit.platform:junit-platform-launcher:1.6.1",
-        "org.junit.platform:junit-platform-suite-api:1.6.1",
+        "org.junit.jupiter:junit-jupiter-api:5.13.4",
+        "org.junit.jupiter:junit-jupiter-params:5.13.4",
+        "org.junit.jupiter:junit-jupiter-engine:5.13.4",
+        "org.junit.platform:junit-platform-commons:1.13.4",
+        "org.junit.platform:junit-platform-console:1.13.4",
+        "org.junit.platform:junit-platform-engine:1.13.4",
+        "org.junit.platform:junit-platform-launcher:1.13.4",
+        "org.junit.platform:junit-platform-suite-api:1.13.4",
     ],
     repositories = [
         "https://repo1.maven.org/maven2",

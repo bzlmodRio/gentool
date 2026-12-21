@@ -9,9 +9,13 @@ filegroup_all = """filegroup(
 """
 
 def __setup_toolchains_dependencies(mctx):
+    release = "v{{group.version}}"
+
+    HASHES = {
     {%- for config in group.configs %}
-    # {{config.short_name}}
     {%- for platform_config in config.cpp_platform_configs %}
+        "gcc_{{config.short_name_no_dash}}_{{platform_config.os}}": ("{{config.constraint_cpu}}-{{config.short_name}}-{{config.year}}-{{platform_config.arch}}-{{platform_config.short_os}}-Toolchain-{{config.toolchain_version}}{{platform_config.ext}}", "{{config.get_cpp_sha256(platform_config)}}"),
+    {#
     maybe(
         http_archive,
         "bazelrio_{{config.short_name_underscore}}_toolchain_{{platform_config.os}}",
@@ -25,11 +29,19 @@ def __setup_toolchains_dependencies(mctx):
         ],
         {%- endif %}
     )
+    #}
     {%- endfor %}
     {%- endfor %}
-
-def setup_legacy_setup_toolchains_dependencies():
-    __setup_toolchains_dependencies(None)
+    }
+    
+    for archive_name, (release_type, hash) in HASHES.items():
+        maybe(
+            http_archive,
+            archive_name,
+            url = "https://github.com/wpilibsuite/opensdk/releases/download/" + release + "/" + release_type,
+            sha256 = hash,
+            build_file_content = filegroup_all,
+        )
 
 deps = module_extension(
     __setup_toolchains_dependencies,

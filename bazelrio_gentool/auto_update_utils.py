@@ -10,7 +10,7 @@ def download_url(url):
     return contents
 
 
-def get_latest_tag(owner, repo, forced_year="2026"):
+def get_latest_tag(owner, repo, forced_year="2027"):
     tags = json.loads(
         download_url(f"https://api.github.com/repos/{owner}/{repo}/tags").decode(
             "utf-8"

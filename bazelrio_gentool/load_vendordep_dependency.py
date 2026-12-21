@@ -31,7 +31,7 @@ def vendordep_dependency(
         if maven_url.endswith("/"):
             maven_url = maven_url[:-1]
         version = vendor_dep["version"]
-        year = vendor_dep["frcYear"]
+        year = vendor_dep["wpilibYear"]
         if "beta" in year:
             year = year.replace("beta", "")
 

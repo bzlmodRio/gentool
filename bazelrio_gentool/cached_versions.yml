@@ -74,6 +74,12 @@ bzlmodrio-allwpilib:
   2026.2.2:
     sha: 5a5c3d52938751e2404e20e0310389608fceb8e1a0a381331bdf214a67ced1de
     commitish: 7e5a7883db67ac6e8f1ce7494d178e284591a9ae
+  2027.0.0-alpha-8:
+    sha: 030868be1bc9e023e9c894917e1e6c0b2f6520e16a03b7d40d525755de88efbb
+    commitish: cc812194d90cc5f3c99943ebb24317a00472d944
+  2027.0.0-alpha-8.bcr1:
+    sha: 93fbdc4c83caa0c500cd95728a543ebe07824d20cf18de1f5e8bb9620479ffb3
+    commitish: d7ec72511810d2cc816da6445fadf5379dbdb645
 bzlmodrio-apriltaglib:
   3.2.0-3:
     commitish: 90813acd860ec50103749706f7a5abe2762292da
@@ -321,6 +327,9 @@ bzlmodrio-revlib:
   2026.0.5:
     sha: b813fee097da8d7ff422b1f25e16c75d0f71b2a35be64010e876de9c55da72d1
     commitish: a01e1b7d18d3f86ea80e99e66e48586030291298
+  2027.0.0-alpha-9:
+    sha: 5931a39239db1973b9c5f7eda41098b467f159c1289e4756af4c3523fa60efd9
+    commitish: 3f42558ce00bf71eeb07ee7331174476fba87d6a
 rules_bazelrio:
   0.0.10:
     commitish: a1c6a92e518cb060fe19de28e529ea558cc34ec7
@@ -539,6 +548,9 @@ bzlmodrio-photonlib:
   v2026.3.4:
     sha: 567d0d9d188a88f6cc6b7138cff3fe65a54bfaa6faedcc5536b77a4b6a610daf
     commitish: 388eb76990f7db002f22a6ad3b65e521619b54ef
+  v2027.0.0-alpha-2-90-g36248706:
+    sha: 4c12e5e92fa759ee3047139bf383c5158816b3f7133633a253fdab8be1358230
+    commitish: 47e40d298a558aa37aa6ab14f242a27cd8d68c76
 bzlmodrio-pathplannerlib:
   2023.4.4:
     sha: 3792f6e7e7e94c3956176b08b11157a6618fa0c94fc86bef2a48a71b8d741316
@@ -660,6 +672,9 @@ bzlmodrio-pathplannerlib:
   2026.1.2:
     sha: 65bed234ae22f52e2627425b758ba32add4e4529a262a85ed71dbf778019f065
     commitish: 60a43754c989b00ac9473809730b1623d58ed977
+  2027.0.0-alpha-4.1:
+    sha: 218d715d9b6eff4b501b23e6aac0bee4b04f3d872e9eb23d460954aa4452bcd7
+    commitish: dc884ad53434a5daf1da114dc980b1fd77527a24
 bzlmodrio-phoenix6:
   24.0.0-beta-1:
     sha: 4b67c794f7e89ed3fc4ecebbd7c4c0382f5b0c2d25c688d4b61df15175c71c95
@@ -742,6 +757,9 @@ bzlmodrio-phoenix6:
   26.3.0:
     sha: 006a9dbe78a8a5a779beee4c6e2283e995a48f2e84165477c3523a0fb2571b14
     commitish: 3f52105114feedbce2b8464c55c720757e088102
+  26.70.0-alpha-2:
+    sha: e27bed05929f7024c662cd0fb93376850e412ef61332e71cd9a8750771afff21
+    commitish: 2630a55b4cdd72017d4ccc728497abeefbad9fed
 bzlmodrio-choreolib:
   2024.1.2:
     sha: 9265783838a98a3938cc07ae057a5fcbfdbb442729df3341561e1e863fcfc518
@@ -800,6 +818,9 @@ bzlmodrio-choreolib:
   2026.0.3:
     sha: bb9fd0f96e8ba5402c2cba007c40dc8fd79d29c489dda1085b76afd593163a74
     commitish: 836d9d727f7cebd2a7e94449e34ffe7d975e0a2f
+  2027.0.0-alpha-3:
+    sha: 6651552b079d070b846dcdd79b4a35a9dcad2b78a538eb5c96682e1cd39578d9
+    commitish: 8eb07bf8c37619ef9fb95d758b07697d4dc3482f
 rules_bzlmodrio_jdk:
   17.0.8-7:
     sha: 36cd468c867817ec460d76c28ec0ccd2d9fac4a2cf966af3935243a8a4a08108

@@ -1,7 +1,7 @@
 # Windows
 build:windows --copt=/W3
 build:windows --copt=/WX
-build:windows --copt=/std:c++20
+build:windows --copt=/std:c++23preview
 build:windows --copt=/Zc:preprocessor
 build:windows --copt=/wd5105
 build:windows --cxxopt=/wd4146
@@ -12,28 +12,28 @@ build:windows --cxxopt=/utf-8
 # Windows Arm
 build:windows_arm --copt=/W3
 build:windows_arm --copt=/WX
-build:windows_arm --copt=/std:c++20
+build:windows_arm --copt=/std:c++23preview
 build:windows_arm --copt=/Zc:preprocessor
 build:windows_arm --copt=/wd5105
 build:windows_arm --cxxopt=/wd4146
 build:windows_arm --cxxopt=/wd4267
 build:windows_arm --cxxopt=/wd4244
 build:windows_arm --cxxopt=/utf-8
-build:windows_arm --platforms="@rules_bzlmodrio_toolchains//platforms/windows_arm64"
+build:windows_arm --platforms="@wpilib_toolchains//platforms/windows_arm64"
 build:windows_arm --platform_suffix=windowsarm64
 
 # Linux
 build:linux --copt=-Wall
 build:linux --copt=-Wextra
 build:linux --copt=-Werror
-build:linux --copt=-std=c++20
+build:linux --copt=-std=c++23
 build:linux --linkopt=-pthread
 
 # MacOS
 build:macos --copt=-Wall
 build:macos --copt=-Wextra
 build:macos --copt=-Werror
-build:macos --copt=-std=c++20
+build:macos --copt=-std=c++23
 build:macos --cxxopt=-Wno-unused-parameter
 build:macos --cxxopt=-Wno-error=deprecated-declarations
 build:macos --cxxopt=-Wno-error=deprecated-enum-enum-conversion
@@ -43,6 +43,6 @@ build:macos --cxxopt=-Wno-error=overloaded-virtual
 {% for compiler_short_name in known_cross_compilers %}
 # {{compiler_short_name}}
 build:{{compiler_short_name}} --incompatible_enable_cc_toolchain_resolution
-build:{{compiler_short_name}} --copt=-std=c++20
+build:{{compiler_short_name}} --copt=-std=c++23
 build:{{compiler_short_name}} --features=compiler_param_file
 {% endfor %}

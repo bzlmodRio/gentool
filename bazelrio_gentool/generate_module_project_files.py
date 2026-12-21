@@ -84,11 +84,19 @@ def create_default_mandatory_settings(generic_cli: GenericCliArgs):
     #     generic_cli.use_local_toolchains,
     #     url_base="https://github.com/wpilibsuite",
     # )
+    # default_rules_bzlmodrio_toolchain = BazelDependencyWithArchiveOverride(
+    #     "696c423fd86e9dd0dfbf17fb151295ddf1a03468",
+    #     "sha256-45EV1waPl/X8S1LocEDpYD6W3XMsX5W3f/1cLPS/VK8=",
+    #     "rules_bzlmodrio_toolchains",
+    #     "2025-2",
+    #     generic_cli.use_local_toolchains,
+    #     url_base="https://github.com/wpilibsuite",
+    # )
     default_rules_bzlmodrio_toolchain = BazelDependencyWithArchiveOverride(
-        "696c423fd86e9dd0dfbf17fb151295ddf1a03468",
-        "sha256-45EV1waPl/X8S1LocEDpYD6W3XMsX5W3f/1cLPS/VK8=",
-        "rules_bzlmodrio_toolchains",
-        "2025-2",
+        "X",
+        "Y",
+        "wpilib_toolchains",
+        "2027-1.bcr1",
         generic_cli.use_local_toolchains,
         url_base="https://github.com/wpilibsuite",
     )
@@ -179,9 +187,9 @@ def generate_module_project_files(
     no_toolchains=False,
     test_macos=True,
     include_windows_arm_compiler=True,
-    include_linuxarm32_compiler=True,
+    include_linuxarm32_compiler=False,
     include_linuxarm64_compiler=True,
-    include_systemcore_compiler=False,
+    include_systemcore_compiler=True,
     include_styleguide=True,
 ):
     write_shared_root_files(

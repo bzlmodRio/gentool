@@ -3,6 +3,7 @@ module(
     version = "{{group.sanitized_version}}{{group.patch}}",
 )
 
+bazel_dep(name = "buildifier_prebuilt", version = "8.5.1.2")
 {{bazel_dependencies.platforms.module_dep()}}
 {{bazel_dependencies.rules_cc.module_dep()}}
 {{bazel_dependencies.rules_java.module_dep()}}
@@ -16,7 +17,8 @@ module(
 {{mandatory_dependencies.rules_bzlmodrio_toolchain.module_dep()}}
 {%- endif %}
 {%- if group.java_deps %}
-{{mandatory_dependencies.rules_bzlmodrio_jdk.module_dep(include_override=False)}}
+
+# {{mandatory_dependencies.rules_bzlmodrio_jdk.module_dep(include_override=False)}}
 {%- endif %}
 {%- for name, module_dep in group.module_dependencies.items() %}
 bazel_dep(name = "{{name}}", version = "{{module_dep.container.version}}")
@@ -45,9 +47,9 @@ use_repo(
 
 {%- endif %}
 
-setup_{{group.sanitized_repo_name}}_cpp_dependencies = use_extension("//:maven_cpp_deps.bzl", "setup_{{group.sanitized_repo_name}}_cpp_dependencies")
+deps = use_extension("//:maven_cpp_deps.bzl", "deps")
 use_repo(
-    setup_{{group.sanitized_repo_name}}_cpp_dependencies,
+    deps,
     {{group.sorted_cc_deps()}}
 )
 

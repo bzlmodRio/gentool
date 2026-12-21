@@ -51,6 +51,26 @@ class CppToolchainConfig:
         self.short_name_underscore = short_name.replace("-", "_")
         self.short_name_no_dash = short_name.replace("-", "")
 
+    def __repr__(self):
+        return (
+            f"CppToolchainConfig("
+            f"repo_name={self.repo_name!r}, "
+            f"version={self.version!r}, "
+            f"short_name={self.short_name!r}, "
+            f"release_version={self.release_version!r}, "
+            f"toolchain_version={self.toolchain_version!r}, "
+            f"year={self.year!r}, "
+            f"bin_subfolder={self.bin_subfolder!r}, "
+            f"bin_prefix={self.bin_prefix!r}, "
+            f"sysroot_subfolder={self.sysroot_subfolder!r}, "
+            f"cxx_version={self.cxx_version!r}, "
+            f"sysroot_include_folder={self.sysroot_include_folder!r}, "
+            f"constraint_cpu={self.constraint_cpu!r}, "
+            f"target_cpu={self.target_cpu!r}, "
+            f"cpp_url={self.cpp_url!r}, "
+            f"cpp_platform_configs={self.cpp_platform_configs!r})"
+        )
+
     def get_cpp_url(self, platform_config):
         release_version_hyphen = self.release_version.replace("_", "-")
         return self.cpp_url.format(

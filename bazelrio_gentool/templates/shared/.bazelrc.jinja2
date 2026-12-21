@@ -9,14 +9,12 @@ build --test_env=LD_LIBRARY_PATH=.
 build --test_env=DYLD_LIBRARY_PATH=.
 {% for compiler_short_name in known_cross_compilers %}
 # {{compiler_short_name}}
-build:{{compiler_short_name}} --platforms=@rules_bzlmodrio_toolchains//platforms/{{compiler_short_name}}
+build:{{compiler_short_name}} --platforms=@wpilib_toolchains//platforms/{{compiler_short_name}}
 build:{{compiler_short_name}} --build_tag_filters=-no-{{compiler_short_name}}
 build:{{compiler_short_name}} --platform_suffix={{compiler_short_name}}
 {% endfor %}
 # Alias toolchain names to what wpilibsuite uses for CI/Artifact naming
-build:athena --config=roborio
-build:linuxarm32 --config=raspibookworm32
-build:linuxarm64 --config=bookworm64
+build:linuxarm64 --config=trixie64
 
 test --test_output=errors
 common --registry=https://raw.githubusercontent.com/pjreiniger/bazel-central-registry/bzlmodrio/

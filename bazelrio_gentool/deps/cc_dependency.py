@@ -143,47 +143,47 @@ class CcDependency(MultiResourceDependency):
     #     "@bazel_tools//src/conditions:windows": ["windowsx86-64"],
     #     "@bazel_tools//src/conditions:linux_x86_64": ["linuxx86-64"],
     #     "@bazel_tools//src/conditions:darwin": ["osxx86-64", "osxuniversal"],
-    #     "@rules_bzlmodrio_toolchains//constraints/is_roborio:roborio": ["linuxathena"],
+    #     "@wpilib_toolchains//constraints/is_roborio:roborio": ["linuxathena"],
     # }
 
     CONDITIONS_LOOKUP = {
-        "windowsx86-64": "@rules_bzlmodrio_toolchains//conditions:windows_x86_64",
-        "windowsx86-64debug": "@rules_bzlmodrio_toolchains//conditions:windows_x86_64_debug",
-        "windowsx86-64static": "@rules_bzlmodrio_toolchains//conditions:windows_x86_64",
-        "windowsx86-64staticdebug": "@rules_bzlmodrio_toolchains//conditions:windows_x86_64_debug",
-        "windowsarm64": "@rules_bzlmodrio_toolchains//conditions:windows_arm64",
-        "windowsarm64debug": "@rules_bzlmodrio_toolchains//conditions:windows_arm64_debug",
-        "windowsarm64static": "@rules_bzlmodrio_toolchains//conditions:windows_arm64",
-        "windowsarm64staticdebug": "@rules_bzlmodrio_toolchains//conditions:windows_arm64_debug",
-        "linuxx86-64": "@rules_bzlmodrio_toolchains//conditions:linux_x86_64",
-        "linuxx86-64debug": "@rules_bzlmodrio_toolchains//conditions:linux_x86_64_debug",
-        "linuxx86-64static": "@rules_bzlmodrio_toolchains//conditions:linux_x86_64",
-        "linuxx86-64staticdebug": "@rules_bzlmodrio_toolchains//conditions:linux_x86_64_debug",
-        # "osxx86-64": "@rules_bzlmodrio_toolchains//conditions:osx",
-        # "osxx86-64debug": "@rules_bzlmodrio_toolchains//conditions:osx_debug",
-        # "osxx86-64static": "@rules_bzlmodrio_toolchains//conditions:osx",
-        # "osxx86-64staticdebug": "@rules_bzlmodrio_toolchains//conditions:osx_debug",
-        "osxuniversal": "@rules_bzlmodrio_toolchains//conditions:osx",
-        "osxuniversaldebug": "@rules_bzlmodrio_toolchains//conditions:osx_debug",
-        "osxuniversalstatic": "@rules_bzlmodrio_toolchains//conditions:osx",
-        "osxuniversalstaticdebug": "@rules_bzlmodrio_toolchains//conditions:osx_debug",
+        "windowsx86-64": "@wpilib_toolchains//conditions:windows_x86_64",
+        "windowsx86-64debug": "@wpilib_toolchains//conditions:windows_x86_64_debug",
+        "windowsx86-64static": "@wpilib_toolchains//conditions:windows_x86_64",
+        "windowsx86-64staticdebug": "@wpilib_toolchains//conditions:windows_x86_64_debug",
+        "windowsarm64": "@wpilib_toolchains//conditions:windows_arm64",
+        "windowsarm64debug": "@wpilib_toolchains//conditions:windows_arm64_debug",
+        "windowsarm64static": "@wpilib_toolchains//conditions:windows_arm64",
+        "windowsarm64staticdebug": "@wpilib_toolchains//conditions:windows_arm64_debug",
+        "linuxx86-64": "@wpilib_toolchains//conditions:linux_x86_64",
+        "linuxx86-64debug": "@wpilib_toolchains//conditions:linux_x86_64_debug",
+        "linuxx86-64static": "@wpilib_toolchains//conditions:linux_x86_64",
+        "linuxx86-64staticdebug": "@wpilib_toolchains//conditions:linux_x86_64_debug",
+        # "osxx86-64": "@wpilib_toolchains//conditions:osx",
+        # "osxx86-64debug": "@wpilib_toolchains//conditions:osx_debug",
+        # "osxx86-64static": "@wpilib_toolchains//conditions:osx",
+        # "osxx86-64staticdebug": "@wpilib_toolchains//conditions:osx_debug",
+        "osxuniversal": "@wpilib_toolchains//conditions:osx",
+        "osxuniversaldebug": "@wpilib_toolchains//conditions:osx_debug",
+        "osxuniversalstatic": "@wpilib_toolchains//conditions:osx",
+        "osxuniversalstaticdebug": "@wpilib_toolchains//conditions:osx_debug",
         # Cross Compilers
-        "linuxathena": "@rules_bzlmodrio_toolchains//constraints/is_roborio:roborio",
-        "linuxathenadebug": "@rules_bzlmodrio_toolchains//constraints/is_roborio:roborio_debug",
-        "linuxathenastatic": "@rules_bzlmodrio_toolchains//constraints/is_roborio:roborio",
-        "linuxathenastaticdebug": "@rules_bzlmodrio_toolchains//constraints/is_roborio:roborio_debug",
-        "linuxarm32": "@rules_bzlmodrio_toolchains//constraints/is_raspibookworm32:raspibookworm32",
-        "linuxarm32debug": "@rules_bzlmodrio_toolchains//constraints/is_raspibookworm32:raspibookworm32_debug",
-        "linuxarm32static": "@rules_bzlmodrio_toolchains//constraints/is_raspibookworm32:raspibookworm32",
-        "linuxarm32staticdebug": "@rules_bzlmodrio_toolchains//constraints/is_raspibookworm32:raspibookworm32_debug",
-        "linuxarm64": "@rules_bzlmodrio_toolchains//constraints/is_bookworm64:bookworm64",
-        "linuxarm64debug": "@rules_bzlmodrio_toolchains//constraints/is_bookworm64:bookworm64_debug",
-        "linuxarm64static": "@rules_bzlmodrio_toolchains//constraints/is_bookworm64:bookworm64",
-        "linuxarm64staticdebug": "@rules_bzlmodrio_toolchains//constraints/is_bookworm64:bookworm64_debug",
-        "linuxsystemcore": "@rules_bzlmodrio_toolchains//constraints/is_systemcore:systemcore",
-        "linuxsystemcoredebug": "@rules_bzlmodrio_toolchains//constraints/is_systemcore:systemcore_debug",
-        "linuxsystemcorestatic": "@rules_bzlmodrio_toolchains//constraints/is_systemcore:systemcore",
-        "linuxsystemcorestaticdebug": "@rules_bzlmodrio_toolchains//constraints/is_systemcore:systemcore_debug",
+        "linuxathena": "@wpilib_toolchains//constraints/is_roborio:roborio",
+        "linuxathenadebug": "@wpilib_toolchains//constraints/is_roborio:roborio_debug",
+        "linuxathenastatic": "@wpilib_toolchains//constraints/is_roborio:roborio",
+        "linuxathenastaticdebug": "@wpilib_toolchains//constraints/is_roborio:roborio_debug",
+        # "linuxarm32": "@wpilib_toolchains//constraints/is_raspibookworm32:raspibookworm32",
+        # "linuxarm32debug": "@wpilib_toolchains//constraints/is_raspibookworm32:raspibookworm32_debug",
+        # "linuxarm32static": "@wpilib_toolchains//constraints/is_raspibookworm32:raspibookworm32",
+        # "linuxarm32staticdebug": "@wpilib_toolchains//constraints/is_raspibookworm32:raspibookworm32_debug",
+        "linuxarm64": "@wpilib_toolchains//constraints/is_trixie64:trixie64",
+        "linuxarm64debug": "@wpilib_toolchains//constraints/is_trixie64:trixie64_debug",
+        "linuxarm64static": "@wpilib_toolchains//constraints/is_trixie64:trixie64",
+        "linuxarm64staticdebug": "@wpilib_toolchains//constraints/is_trixie64:trixie64_debug",
+        "linuxsystemcore": "@wpilib_toolchains//constraints/is_systemcore:systemcore",
+        "linuxsystemcoredebug": "@wpilib_toolchains//constraints/is_systemcore:systemcore_debug",
+        "linuxsystemcorestatic": "@wpilib_toolchains//constraints/is_systemcore:systemcore",
+        "linuxsystemcorestaticdebug": "@wpilib_toolchains//constraints/is_systemcore:systemcore_debug",
     }
 
     def __make_ignored_platforms(base_platform):
@@ -269,18 +269,19 @@ class CcDependency(MultiResourceDependency):
     ):
         if self.__is_invalid_resource(resource_base):
             if is_custom_toolchain:
-                return f"@rules_bzlmodrio_toolchains//constraints/is_{toolchain_name}:{toolchain_name}"
+                return f"@wpilib_toolchains//constraints/is_{toolchain_name}:{toolchain_name}"
             else:
                 return f"@bazel_tools//src/conditions:{toolchain_name}"
 
     def get_shared_incompatible_targets(self):
         output = []
 
-        output.append(self.__get_invalid_toolchain("linuxathena", "roborio", True))
-        output.append(
-            self.__get_invalid_toolchain("linuxarm32", "raspibookworm32", True)
-        )
-        output.append(self.__get_invalid_toolchain("linuxarm64", "bookworm64", True))
+        # output.append(self.__get_invalid_toolchain("linuxathena", "roborio", True))
+        output.append(self.__get_invalid_toolchain("linuxsystemcore", "systemcore", True))
+        # output.append(
+        #     self.__get_invalid_toolchain("linuxarm32", "raspibookworm32", True)
+        # )
+        output.append(self.__get_invalid_toolchain("linuxarm64", "trixie64", True))
         # output.append(self.__get_invalid_toolchain("raspibullseye32", "raspibullseye32", True))
         # output.append(self.__get_invalid_toolchain("raspibookworm32", "raspibookworm32", True))
 
@@ -300,14 +301,17 @@ class CcDependency(MultiResourceDependency):
     def get_static_incompatible_targets(self):
         output = []
 
+        # output.append(
+        #     self.__get_invalid_toolchain("linuxathenastatic", "roborio", True)
+        # )
         output.append(
-            self.__get_invalid_toolchain("linuxathenastatic", "roborio", True)
+            self.__get_invalid_toolchain("linuxsystemcorestatic", "systemcore", True)
         )
+        # output.append(
+        #     self.__get_invalid_toolchain("linuxarm32static", "bookworm32", True)
+        # )
         output.append(
-            self.__get_invalid_toolchain("linuxarm32static", "bookworm32", True)
-        )
-        output.append(
-            self.__get_invalid_toolchain("linuxarm64static", "bookworm64", True)
+            self.__get_invalid_toolchain("linuxarm64static", "trixie64", True)
         )
         # output.append(self.__get_invalid_toolchain("raspi32static", "raspi32", True))
 

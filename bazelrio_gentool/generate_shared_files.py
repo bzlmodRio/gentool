@@ -9,16 +9,18 @@ from bazelrio_gentool.dependency_helpers import BaseDependencyWriterHelper
 def write_shared_root_files(
     module_directory,
     group,
-    include_linuxarm32_compiler=True,
+    include_linuxarm32_compiler=False,
     include_linuxarm64_compiler=True,
-    include_systemcore_compiler=False,
+    include_systemcore_compiler=True,
     test_macos=True,
     include_windows_arm_compiler=True,
     include_styleguide=True,
 ):
-    if not include_linuxarm32_compiler:
-        raise
+    # if not include_linuxarm32_compiler:
+    #     raise
     if not include_linuxarm64_compiler:
+        raise
+    if not include_systemcore_compiler:
         raise
     template_files = [
         ".github/actions/setup-build-buddy/action.yml",

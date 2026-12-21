@@ -104,7 +104,11 @@ def __setup_{{group.sanitized_repo_name}}_cpp_dependencies(mctx):
     {%- endfor %}
     {%- endfor %}
 
-setup_{{group.sanitized_repo_name}}_cpp_dependencies = module_extension(
+    return mctx.extension_metadata(
+        reproducible = True,
+    )
+
+deps = module_extension(
     __setup_{{group.sanitized_repo_name}}_cpp_dependencies,
 )
 

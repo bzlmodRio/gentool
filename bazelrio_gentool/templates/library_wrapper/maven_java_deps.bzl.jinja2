@@ -10,6 +10,10 @@ def __setup_{{group.sanitized_repo_name}}_java_dependencies(mctx):
     )
     {%- endfor %}
 
+    return mctx.extension_metadata(
+        reproducible = True,
+    )
+
 setup_{{group.sanitized_repo_name}}_java_dependencies = module_extension(
     __setup_{{group.sanitized_repo_name}}_java_dependencies,
 )
