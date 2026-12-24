@@ -763,6 +763,9 @@ bzlmodrio-phoenix6:
   26.70.0-alpha-2:
     sha: e27bed05929f7024c662cd0fb93376850e412ef61332e71cd9a8750771afff21
     commitish: 2630a55b4cdd72017d4ccc728497abeefbad9fed
+  27.0.0-beta-1:
+    sha: aa567ebf22a8582c28c06176e93da9fe2aa679fb9e5d8bc7ae23eece9cfaaee9
+    commitish: 716032dd32d5c2699ed1d05c67b5e9db71faf690
 bzlmodrio-choreolib:
   2024.1.2:
     sha: 9265783838a98a3938cc07ae057a5fcbfdbb442729df3341561e1e863fcfc518
