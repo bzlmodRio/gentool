@@ -2,6 +2,7 @@ import os
 import sys
 import json
 import subprocess
+import tempfile
 from bazelrio_gentool.utils import (
     render_template,
     TEMPLATE_BASE_DIR,
@@ -112,32 +113,52 @@ def update_cached_versions(group, json_file, commitish):
     )
 
 
+def _venv_python(venv_dir):
+    if os.name == "nt":
+        return os.path.join(venv_dir, "Scripts", "python.exe")
+    return os.path.join(venv_dir, "bin", "python")
+
+
+def _create_registry_venv(venv_dir, env):
+    """Must be called from the registry's tools directory"""
+    subprocess.check_call([sys.executable, "-m", "venv", venv_dir], env=env)
+    python = _venv_python(venv_dir)
+    subprocess.check_call(
+        [python, "-m", "pip", "install", "--quiet", "-r", "requirements_lock.txt"],
+        env=env,
+    )
+    return python
+
+
 def create_module(central_registery_location, json_file):
     os.chdir(central_registery_location + "/tools")
     print("Changed to ", central_registery_location)
     if not os.path.exists(json_file):
         raise
 
-    # The registry tools need their own deps (pyyaml, zstandard, ...), which
-    # the hermetic Bazel interpreter doesn't have. Prefer the registry's venv.
-    python = os.path.join(central_registery_location, ".venv", "bin", "python")
-    if not os.path.exists(python):
-        python = sys.executable
-
-    args = [
-        python,
-        "./add_module.py",
-        "--input",
-        json_file,
-        "--registry",
-        central_registery_location,
-    ]
-    # args = ["python", './tools/add_module.py']
-    print("  ".join(args))
     # rules_python's bootstrap sets PYTHONSAFEPATH=1, which stops the child
     # interpreter from putting the script's directory on sys.path, so
     # add_module.py can't import its sibling `registry` module.
     env = dict(os.environ)
     env.pop("PYTHONSAFEPATH", None)
-    subprocess.check_call(args, env=env)
+
+    # The registry tools need their own deps (pyyaml, zstandard, ...), which
+    # the hermetic Bazel interpreter doesn't have. Prefer the registry's venv,
+    # otherwise (i.e. on CI) make a temporary one. It is kept out of the registry
+    # so that it can't get swept up into the registry's pull request.
+    with tempfile.TemporaryDirectory() as venv_dir:
+        python = _venv_python(os.path.join(central_registery_location, ".venv"))
+        if not os.path.exists(python):
+            python = _create_registry_venv(venv_dir, env)
+
+        args = [
+            python,
+            "./add_module.py",
+            "--input",
+            json_file,
+            "--registry",
+            central_registery_location,
+        ]
+        print("  ".join(args))
+        subprocess.check_call(args, env=env)
     print("_--------------------------------")
