@@ -80,6 +80,9 @@ bzlmodrio-allwpilib:
   2027.0.0-alpha-8.bcr1:
     sha: 93fbdc4c83caa0c500cd95728a543ebe07824d20cf18de1f5e8bb9620479ffb3
     commitish: d7ec72511810d2cc816da6445fadf5379dbdb645
+  2027.1-1.0-beta:
+    sha: 2a902e8047e1bf62c36d711386654d9a4a322d6536535d80bd49fbdbf8f12a96
+    commitish: 425ccc259fab685e95c3ee8338ffe1bbb4d9f817
 bzlmodrio-apriltaglib:
   3.2.0-3:
     commitish: 90813acd860ec50103749706f7a5abe2762292da
