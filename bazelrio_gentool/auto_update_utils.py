@@ -3,7 +3,9 @@ from urllib.request import urlopen, Request
 
 
 def download_url(url):
-    req = Request(url)
+    # Some vendors' servers (e.g. photonvision's maven) reject urllib's default
+    # user agent.
+    req = Request(url, headers={"User-Agent": "bazelrio-gentool"})
     with urlopen(req) as x:
         contents = x.read()
 

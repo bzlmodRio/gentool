@@ -1,6 +1,6 @@
 import tempfile
 import hashlib
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 import os
 
 __DEFAULT_CACHE_DIRECTORY = os.path.join(tempfile.gettempdir(), "bazelrio_cache")
@@ -8,10 +8,16 @@ CACHE_DIRECTORY = os.path.join(os.path.expanduser("~"), "bzlmod_cache")
 # print(f"Writing cache to {CACHE_DIRECTORY}")
 
 
+def _open_url(url):
+    # Some vendors' servers (e.g. photonvision's maven) reject urllib's default
+    # user agent, which would look like the artifact doesn't exist.
+    return urlopen(Request(url, headers={"User-Agent": "bazelrio-gentool"}))
+
+
 def __try_download_sha(cached_file, base_url):
     url = base_url + ".sha256"
     try:
-        url_result = urlopen(url)
+        url_result = _open_url(url)
     except:
         print(f"No uploaded sha256 hash at {url}")
         return None
@@ -36,7 +42,7 @@ def __download_and_cache(cached_file, url, fail_on_miss):
         return direct_lookup
 
     try:
-        url_result = urlopen(url)
+        url_result = _open_url(url)
     except:
         if fail_on_miss:
             raise
@@ -62,7 +68,7 @@ def __download_and_cache(cached_file, url, fail_on_miss):
         f.write(data or "None")
 
     with open(cached_file, "w") as f:
-        f.write(sha256)
+        f.write(sha256 or "")
 
     return sha256
 
